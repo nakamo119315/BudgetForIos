@@ -17,6 +17,21 @@ struct ContentView: View {
                         Label("支出", systemImage: "yensign.circle")
                     }
 
+                IncomeListView()
+                    .tabItem {
+                        Label("収入", systemImage: "banknote")
+                    }
+
+                BalanceView()
+                    .tabItem {
+                        Label("収支", systemImage: "chart.line.uptrend.xyaxis")
+                    }
+
+                SavingsGoalView()
+                    .tabItem {
+                        Label("貯蓄", systemImage: "target")
+                    }
+
                 QuickInputView()
                     .tabItem {
                         Label("クイック", systemImage: "bolt.circle")
@@ -165,5 +180,5 @@ private struct AuthenticationOverlayView: View {
 
 #Preview {
     ContentView()
-        .modelContainer(for: [Expense.self, Category.self, Template.self, Budget.self, CategoryBudget.self, RecurringExpense.self], inMemory: true)
+        .modelContainer(for: [Expense.self, Category.self, Template.self, Budget.self, CategoryBudget.self, RecurringExpense.self, Income.self, SavingsGoal.self], inMemory: true)
 }
